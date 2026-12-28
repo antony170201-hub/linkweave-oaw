@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LinkWeave — Open Agentic Web MVP 0.3 Browser Runtime &amp; Mesh Studio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0f1c'/%3E%3Ccircle cx='10' cy='10' r='3.2' fill='%236366f1'/%3E%3Ccircle cx='22' cy='10' r='3.2' fill='%2338bdf8'/%3E%3Ccircle cx='16' cy='23' r='3.2' fill='%2310b981'/%3E%3Cpath d='M12 12l3 8M20 12l-3 8M13 10h6' stroke='%23cbd5e1' stroke-width='1.8'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <circle cx="6" cy="7" r="2.6" fill="#818cf8"/>
+            <circle cx="18" cy="7" r="2.6" fill="#38bdf8"/>
+            <circle cx="12" cy="18" r="2.6" fill="#34d399"/>
+            <path d="M8.3 8.5l2.7 7M15.7 8.5l-2.7 7M8.8 7h6.4" stroke="#e2e8f0" stroke-width="1.7"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">LinkWeave</div>
+          <div class="brand-sub">Open Agentic Web · MVP Profile 0.3</div>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="mesh">Agent Mesh &amp; Chat</button>
+        <button class="tab" data-tab="auditor">Peer Spec Auditor</button>
+        <button class="tab" data-tab="byok">BYOK &amp; Spec Artifacts</button>
+      </nav>
+
+      <div class="status-pill"><span class="dot"></span>Host Pays $0 LLM · Browser Runtime</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">OPEN AGENTIC WEB CHALLENGE · MVP PROFILE 0.3 CONFORMING</div>
+        <h1>Inspect, verify, and compose browser-native agent networks.</h1>
+        <p class="lead">
+          LinkWeave publishes a declarative <code>.network.json</code> graph, executes a standalone ES-module
+          <code>runtime.js</code> directly in your browser, enforces cross-origin <strong>user consent</strong>,
+          and audits any peer Open Agentic Web site live over CORS.
+        </p>
+      </div>
+      <div class="quick-prompts">
+        <div class="qp-label">1-CLICK LIVE WORKFLOWS</div>
+        <button class="qp-btn active" data-target="https://linkweave-oaw.gabrielvalle.workers.dev" data-label="Self-Audit LinkWeave">
+          <strong>Self-Audit LinkWeave</strong>
+          <span>Same-origin · 100% MVP 0.3</span>
+        </button>
+        <button class="qp-btn" data-target="https://cocvn157.github.io/nanda-seal" data-label="Connect Peer: NandaSeal">
+          <strong>Connect Peer: NandaSeal</strong>
+          <span>Cross-origin consent demo</span>
+        </button>
+        <button class="qp-btn" data-target="https://montbaga.github.io/agent-customs" data-label="Connect Peer: Agent Customs">
+          <strong>Connect Peer: Agent Customs</strong>
+          <span>Cross-origin safety peer</span>
+        </button>
+        <button class="qp-btn" data-target="https://shutdown-clerk.pages.dev" data-label="Connect Peer: Shutdown Clerk">
+          <strong>Connect Peer: Shutdown Clerk</strong>
+          <span>Cross-origin DevTools peer</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- CONSENT MODAL -->
+    <div id="consent-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="modal-eyebrow">CROSS-ORIGIN TRUST BOUNDARY (SPEC §3.2)</div>
+        <h2>Allow LinkWeave to contact external origin?</h2>
+        <p id="consent-desc" class="muted"></p>
+        <div class="consent-box">
+          <div><span>Origin:</span> <code id="consent-origin"></code></div>
+          <div><span>URL:</span> <code id="consent-url"></code></div>
+          <div><span>Credentials:</span> <code>omitted (deny-by-default)</code></div>
+        </div>
+        <div class="modal-actions">
+          <button id="consent-deny" class="btn-secondary">Deny (Fail Closed)</button>
+          <button id="consent-allow" class="btn-primary">Approve Public Fetch</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 1: AGENT MESH & CHAT -->
+    <section id="tab-mesh" class="panel active">
+      <div class="mesh-grid">
+        <div class="card chat-card">
+          <div class="card-head">
+            <div>
+              <h2><code>mesh_coordinator</code> Chat</h2>
+              <p>Front agent delegates to <code>spec_auditor</code> and <code>topology_mapper</code>.</p>
+            </div>
+            <span class="badge indigo" id="active-llm-badge">Local Deterministic</span>
+          </div>
+          <div id="chat-log" class="chat-log"></div>
+          <form id="chat-form" class="chat-input-row">
+            <input id="chat-input" type="text" placeholder="Ask or paste a peer site URL (e.g. https://cocvn157.github.io/nanda-seal)…" />
+            <button type="submit" class="btn-primary">Run</button>
+          </form>
+        </div>
+
+        <div class="right-col">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Live Multi-Agent Topology</h2>
+                <p>Dashed box separates trusted local origin from external peer sites.</p>
+              </div>
+              <span class="badge emerald" id="mesh-score-badge">10 / 10 PASS</span>
+            </div>
+            <div id="topology-svg" class="svg-box"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Execution &amp; Consent Trace</h2>
+              <span class="badge sky" id="trace-count">0 steps</span>
+            </div>
+            <div id="trace-list" class="trace-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PEER SPEC AUDITOR -->
+    <section id="tab-auditor" class="panel">
+      <form id="auditor-form" class="control-bar">
+        <input id="auditor-url" type="url" required value="https://linkweave-oaw.gabrielvalle.workers.dev"
+               placeholder="https://peer.example.com" />
+        <button type="submit" class="btn-primary">Audit MVP 0.3 Conformance</button>
+      </form>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>10-Point MVP Profile 0.3 Scorecard</h2>
+              <p id="audit-target-label">Target: https://linkweave-oaw.gabrielvalle.workers.dev</p>
+            </div>
+            <span class="badge emerald" id="audit-big-score">100%</span>
+          </div>
+          <div id="audit-table" class="audit-table"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2>Live Declarative JSON Inspector</h2>
+            <span class="badge sky">Public GET · CORS</span>
+          </div>
+          <pre id="raw-json-box" class="code-box">Run an audit to inspect manifest &amp; network JSON.</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: BYOK & ARTIFACTS -->
+    <section id="tab-byok" class="panel">
+      <div class="two-col">
+        <div class="card">
+          <h2>Pluggable Inference (BYOK — Tenet Three)</h2>
+          <p class="muted">
+            Your API key stays strictly in <strong>browser RAM</strong>, is cleared on refresh, and is <strong>never sent</strong>
+            to LinkWeave servers or third-party peer agent sites.
+          </p>
+          <div class="field-group">
+            <label>Inference Provider</label>
+            <select id="llm-provider">
+              <option value="local-deterministic" selected>Zero-Key Local Deterministic Planner (Default)</option>
+              <option value="mozilla-otari">Mozilla Otari Router (BYOK)</option>
+              <option value="openai">OpenAI Chat Completions (BYOK)</option>
+              <option value="gemini">Google Gemini REST (BYOK)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label>API Key (stored in memory only)</label>
+            <input id="llm-key" type="password" placeholder="Optional — leave blank for zero-key mode" autocomplete="off" />
+          </div>
+          <button id="save-llm-btn" class="btn-primary">Apply Inference Policy</button>
+          <div id="llm-saved-msg" class="saved-msg hidden">Policy updated in browser memory.</div>
+        </div>
+
+        <div class="card">
+          <h2>Public Spec Artifacts (CORS <code>*</code>)</h2>
+          <p class="muted">Inspect or import LinkWeave's published MVP Profile 0.3 files directly:</p>
+          <div class="artifact-links">
+            <a href="/agent-manifest.json" target="_blank" rel="noopener"><code>/agent-manifest.json</code> — Site manifest &amp; peer policy ↗</a>
+            <a href="/linkweave_mesh.network.json" target="_blank" rel="noopener"><code>/linkweave_mesh.network.json</code> — Declarative 3-agent graph ↗</a>
+            <a href="/links.json" target="_blank" rel="noopener"><code>/links.json</code> — Symbolic peer-network link map ↗</a>
+            <a href="/.well-known/agent-card.json" target="_blank" rel="noopener"><code>/.well-known/agent-card.json</code> — A2A discovery card ↗</a>
+            <a href="/runtime.js" target="_blank" rel="noopener"><code>/runtime.js</code> — Reusable browser ES-module runtime ↗</a>
+          </div>
+          <pre class="code-box compact">import { AgenticBrowserRuntime, auditMvpConformance }
+  from "https://linkweave-oaw.gabrielvalle.workers.dev/runtime.js";</pre>
+        </div>
+      </div>
+
+      <div class="card disclosure-card">
+        <h3>AI Tool Disclosure &amp; Open-Source Reuse</h3>
+        <p class="muted">
+          Built by Gabriel Valle for the <strong>Open Agentic Web Challenge</strong> (MIT License). AI coding assistance
+          (<strong>Antigravity / Gemini</strong>) was used to scaffold TypeScript/JS modules, author unit tests, and refine the UI/SVG graph.
+          All runtime execution, CORS artifact serving, consent enforcement, and spec conformance auditing execute deterministically in the browser.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <span>LinkWeave · Open Agentic Web Challenge (MVP Profile 0.3)</span>
+    <span>Cloudflare Workers · Pure Browser Runtime · MIT Open Source</span>
+  </footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
