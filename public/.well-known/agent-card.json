@@ -1,0 +1,19 @@
+{
+  "name": "LinkWeave",
+  "description": "Open Agentic Web MVP Profile 0.3 browser runtime, multi-agent mesh inspector, and cross-origin peer conformance auditor.",
+  "url": "https://linkweave-oaw.gabrielvalle.workers.dev",
+  "version": "1.0.0",
+  "protocol": "open-agentic-web-mvp-0.3",
+  "capabilities": {
+    "streaming": false,
+    "browser_execution": true,
+    "byok_llm": true,
+    "peer_composition": true
+  },
+  "artifacts": {
+    "manifest": "https://linkweave-oaw.gabrielvalle.workers.dev/agent-manifest.json",
+    "network": "https://linkweave-oaw.gabrielvalle.workers.dev/linkweave_mesh.network.json",
+    "links": "https://linkweave-oaw.gabrielvalle.workers.dev/links.json",
+    "runtime": "https://linkweave-oaw.gabrielvalle.workers.dev/runtime.js"
+  }
+}

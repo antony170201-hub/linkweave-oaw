@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "networks": {
+    "linkweave_mesh": {
+      "self_mesh": "https://linkweave-oaw.gabrielvalle.workers.dev/linkweave_mesh",
+      "nanda_seal": "https://cocvn157.github.io/nanda-seal/nanda_seal_verifier",
+      "agent_customs": "https://montbaga.github.io/agent-customs/agent_customs",
+      "shutdown_clerk": "https://shutdown-clerk.pages.dev/shutdown_clerk",
+      "plainly": "https://sainath998.github.io/plainly-agent/plainly_document_helper"
+    }
+  }
+}

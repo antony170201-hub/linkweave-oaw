@@ -1,0 +1,60 @@
+{
+  "spec_version": "0.3",
+  "spec_name": "Worldwide Agentic Web MVP Profile 0.3",
+  "site_name": "LinkWeave",
+  "origin": "https://linkweave-oaw.gabrielvalle.workers.dev",
+  "description": "Browser-native multi-agent mesh inspector, MVP Profile 0.3 conformance auditor, and cross-origin peer topology mapper.",
+  "links": "/links.json",
+  "runtime": "/runtime.js",
+  "agent_card": "/.well-known/agent-card.json",
+  "networks": [
+    {
+      "name": "linkweave_mesh",
+      "front_man": "mesh_coordinator",
+      "hocon": "/linkweave_mesh.network.json",
+      "description": "Multi-agent mesh coordinator that delegates MVP 0.3 conformance auditing and SVG topology mapping in the visitor's browser."
+    }
+  ],
+  "llm_router": {
+    "mode": "byok_with_local_fallback",
+    "host_pays_llm": false,
+    "supported_providers": [
+      "mozilla-otari",
+      "openai",
+      "gemini",
+      "local-deterministic"
+    ],
+    "key_storage": "memory_only_never_sent_to_peers"
+  },
+  "peer_policy": {
+    "consent_required": true,
+    "default_action": "prompt_user",
+    "private_context_default": "deny",
+    "allowed_example_peers": [
+      "https://linkweave-oaw.gabrielvalle.workers.dev",
+      "https://cocvn157.github.io/nanda-seal",
+      "https://montbaga.github.io/agent-customs",
+      "https://shutdown-clerk.pages.dev",
+      "https://sainath998.github.io/plainly-agent"
+    ]
+  },
+  "site_actions": [
+    {
+      "name": "fetch_peer_bundle",
+      "purpose": "Fetch a peer site's public agent-manifest.json, .network.json, and links.json after explicit user consent.",
+      "effect": "read"
+    },
+    {
+      "name": "audit_mvp_spec",
+      "purpose": "Run the 10-point Worldwide Agentic Web MVP Profile 0.3 conformance audit in the browser.",
+      "effect": "read"
+    },
+    {
+      "name": "render_mesh_graph",
+      "purpose": "Render the live multi-agent SVG topology across browser origin trust boundaries.",
+      "effect": "read"
+    }
+  ],
+  "license": "MIT",
+  "author": "Gabriel Antonio Valle Castillo"
+}

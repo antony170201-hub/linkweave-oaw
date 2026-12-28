@@ -1,0 +1,68 @@
+{
+  "metadata": {
+    "name": "linkweave_mesh",
+    "description": "LinkWeave browser-native multi-agent mesh for inspecting, auditing, and mapping Open Agentic Web peer networks.",
+    "spec_profile": "0.3",
+    "front_man": "mesh_coordinator",
+    "private_context": {
+      "default": "deny",
+      "allowed_outbound_fields": []
+    },
+    "execution_limits": {
+      "max_depth": 4,
+      "max_invocations": 12,
+      "max_remote_calls": 6,
+      "timeout_ms": 15000
+    },
+    "license": "MIT"
+  },
+  "tools": [
+    {
+      "name": "mesh_coordinator",
+      "function": {
+        "description": "Front agent that interprets visitor or peer requests, enforces origin consent, and delegates conformance auditing and topology mapping.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": { "type": "string", "description": "User or peer request." },
+            "peer_url": { "type": "string", "description": "Optional public HTTPS peer agent site base or network URL." }
+          },
+          "required": ["query"]
+        }
+      },
+      "instructions": "Parse the request, enforce explicit user consent before contacting any third-party origin, delegate spec auditing to spec_auditor and visualization to topology_mapper, and never forward private context fields across origins.",
+      "tools": ["spec_auditor", "topology_mapper", "peer_agent_site"]
+    },
+    {
+      "name": "spec_auditor",
+      "function": {
+        "description": "Validates declarative agent-manifest.json, .network.json, links.json, CORS headers, execution bounds, and privacy rules against MVP Profile 0.3.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "site_base": { "type": "string", "description": "Origin/path base hosting agent-manifest.json." }
+          },
+          "required": ["site_base"]
+        }
+      },
+      "instructions": "Run the 10-point MVP Profile 0.3 conformance checklist deterministically in the browser. Fail closed if a peer origin denies CORS or returns malformed JSON.",
+      "tools": ["fetch_peer_bundle", "audit_mvp_spec"]
+    },
+    {
+      "name": "topology_mapper",
+      "function": {
+        "description": "Builds a visual SVG topology graph showing local internal agents, registered site actions, and connected peer agent networks across origin trust boundaries.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "network_name": { "type": "string" },
+            "peer_nodes": { "type": "array", "items": { "type": "string" } }
+          },
+          "required": ["network_name"]
+        }
+      },
+      "instructions": "Render local agents inside the trusted origin boundary and external peers across a dashed cross-origin trust boundary labeled with consent status.",
+      "tools": ["render_mesh_graph"]
+    }
+  ]
+}
